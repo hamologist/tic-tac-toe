@@ -7,6 +7,8 @@ export default defineConfig({
     compatibilityDate: '2026-12-17',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint,
+    // The app. Everything else goes to the Worker.
+    assets: { notFoundHandling: 'single-page-application', runWorkerFirst: ['/api/*', '/ws/*'] },
     observability: { enabled: true, logs: { enabled: true } },
     exports: {
       TicTacToeGame: exports.durableObject({ storage: 'sqlite' }),

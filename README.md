@@ -2,9 +2,7 @@
 
 Tic Tac Toe for two friends in real time. Players pick a username, share a link and play, with no accounts or sign-up. It runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/).
 
-**So far this repository holds only the server.** The app comes next, and will be served from the same address.
-
-The [API guide](docs/API.md) describes how to talk to the server, and starts with a complete working example.
+The app is written in [Svelte](https://svelte.dev/), and one Worker serves both it and the API. The [API guide](docs/API.md) describes how they talk to each other.
 
 ## Development
 
@@ -17,11 +15,7 @@ npm test
 npm run typecheck
 ```
 
-Create a player to check that it works:
-
-```sh
-curl -X POST localhost:8080/api/players -d '{"username":"alice"}'
-```
+Open http://localhost:8080 and start a game, then open the invite link in another tab. Each tab is its own player.
 
 All settings are in `cloudflare.config.ts`.
 
@@ -52,6 +46,13 @@ This isn't set up yet. The first deploy needs a D1 database, whose ID replaces t
 
 | Path | Contents |
 |---|---|
+| `app/App.svelte`, `app/components/` | The screens |
+| `app/game.svelte.ts` | Which screen to show, and everything a player can do |
+| `app/client.ts` | HTTP, the WebSocket and reconnecting |
+| `app/storage.ts` | What the browser remembers: the player, the game and an opened invite |
+| `app/wording.ts` | Names and sentences, including what screen readers hear |
+| `app/sprites/` | The art, from [godot-tic-tac-toe](https://github.com/hamologist/godot-tic-tac-toe) |
+| `build/sprites.ts` | Colors X and O and joins the board tiles, during the build |
 | `server/index.ts` | HTTP endpoints, and passing WebSockets to their game |
 | `server/game.ts` | The Durable Object: connections, actions, events and expiry |
 | `server/rules.ts` | The rules of the game, which know nothing about Cloudflare |
@@ -59,7 +60,7 @@ This isn't set up yet. The first deploy needs a D1 database, whose ID replaces t
 | `server/secrets.ts` | Creating and hashing secrets |
 | `migrations/` | Changes to the D1 database, in order |
 
-The server is based on [rps-backend](https://github.com/hamologist/rps-backend). Two rules keep it working when you change it:
+The server is based on [rps-backend](https://github.com/hamologist/rps-backend), and the app's connection code on the Rock Paper Scissors page in [hamologist-website](https://github.com/hamologist/hamologist-website). Two rules keep the server working when you change it:
 
 - Save the state before you reply, and don't `await` between loading and saving it. Then two actions can never overlap.
 - Don't use `setInterval` or long timers, which stop the object from sleeping. Use its alarm.
