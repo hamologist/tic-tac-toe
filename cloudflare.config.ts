@@ -7,6 +7,7 @@ export default defineConfig({
     compatibilityDate: '2026-12-17',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint,
+    domains: ['tictactoe.hamologist.com'],
     // The app. Everything else goes to the Worker.
     assets: { notFoundHandling: 'single-page-application', runWorkerFirst: ['/api/*', '/ws/*'] },
     observability: { enabled: true, logs: { enabled: true } },
@@ -15,7 +16,7 @@ export default defineConfig({
     },
     triggers: [triggers.scheduled({ schedule: '0 * * * *' })],
     env: {
-      // A placeholder that works locally. The real database is created before the first deploy.
+      // A placeholder that works locally. The README says how to replace it.
       DB: bindings.d1({ id: '00000000-0000-4000-8000-000000000000' }),
       // Requests per visitor, in each Cloudflare location.
       RATE_LIMIT: bindings.rateLimit({ namespace: '1002', simple: { limit: 50, period: 10 } }),

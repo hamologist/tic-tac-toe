@@ -21,7 +21,22 @@ All settings are in `cloudflare.config.ts`.
 
 ## Deployment
 
-This isn't set up yet. The first deploy needs a D1 database, whose ID replaces the placeholder in `cloudflare.config.ts` and `package.json`.
+Once, to set up:
+
+```sh
+npx cf auth login
+npx cf d1 create --name tic-tac-toe
+```
+
+The second command prints the ID of the new database. Replace every `00000000-0000-4000-8000-000000000000` in `cloudflare.config.ts` and `package.json` with it, and commit that. The ID isn't a secret.
+
+Then, for every release:
+
+```sh
+npm run deploy      # update the database, then the Worker
+```
+
+The game is at https://tictactoe.hamologist.com, which the first deploy creates. To use another address, change `domains` in `cloudflare.config.ts`.
 
 `GET /api/healthz` returns `200` when the server and its database are working.
 
