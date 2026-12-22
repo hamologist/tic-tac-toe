@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local && cf dev --port 8080",
+    "deploy": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 && cf deploy",
     "typecheck": "cf workers types && tsc && svelte-check --tsconfig app/tsconfig.json --fail-on-warnings",
     "test": "vitest run"
   },
