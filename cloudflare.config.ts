@@ -17,7 +17,7 @@ export default defineConfig({
     triggers: [triggers.scheduled({ schedule: '0 * * * *' })],
     env: {
       // A placeholder that works locally. The README says how to replace it.
-      DB: bindings.d1({ id: '00000000-0000-4000-8000-000000000000' }),
+      DB: bindings.d1({ id: '6ba1485f-493b-458b-9a32-f2ed8b163659' }),
       // Requests per visitor, in each Cloudflare location.
       RATE_LIMIT: bindings.rateLimit({ namespace: '1002', simple: { limit: 50, period: 10 } }),
     },
