@@ -16,7 +16,8 @@ export default defineConfig(({ isPreview }) => ({
     exports: {
       TicTacToeGame: exports.durableObject({ storage: 'sqlite' }),
     },
-    triggers: [triggers.scheduled({ schedule: '0 * * * *' })],
+    // Previews can't have a schedule.
+    triggers: isPreview ? [] : [triggers.scheduled({ schedule: '0 * * * *' })],
     env: {
       // Previews share a database of their own, so they can't touch real players.
       DB: bindings.d1({ id: isPreview ? '288142bf-2ad6-45e5-9938-e3d397de3e12' : '6ba1485f-493b-458b-9a32-f2ed8b163659' }),
