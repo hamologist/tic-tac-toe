@@ -21,22 +21,25 @@ All settings are in `cloudflare.config.ts`.
 
 ## Deployment
 
-Once, to set up:
+Every merge to `main` is deployed by [GitHub Actions](.github/workflows/build.yml) once its tests pass: first the changes to the database, then the Worker. If a deploy fails, the previous version stays up, and the run can be started again from the Actions tab.
+
+It needs two repository secrets:
+
+| Secret | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | An [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) that can edit Workers Scripts, Workers Routes and D1 |
+| `CLOUDFLARE_ACCOUNT_ID` | The ID of the Cloudflare account |
+
+To deploy from your own computer instead:
 
 ```sh
-npx cf auth login
-npx cf d1 create --name tic-tac-toe
-```
-
-The second command prints the ID of the new database. Replace every `00000000-0000-4000-8000-000000000000` in `cloudflare.config.ts` and `package.json` with it, and commit that. The ID isn't a secret.
-
-Then, for every release:
-
-```sh
+npx cf auth login   # once
 npm run deploy      # update the database, then the Worker
 ```
 
-The game is at https://tictactoe.hamologist.com, which the first deploy creates. To use another address, change `domains` in `cloudflare.config.ts`.
+The game is at https://tictactoe.hamologist.com. To use another address, change `domains` in `cloudflare.config.ts`.
+
+To deploy to an account of your own, create a database with `npx cf d1 create --name tic-tac-toe` and put its ID in `cloudflare.config.ts` and `package.json`.
 
 `GET /api/healthz` returns `200` when the server and its database are working.
 
